@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Phil's Toastie Tracker</title>
+  <meta name="description" content="Ranked reviews of cheese toasties, scored on crust, melt, structure, filling and value.">
+  <meta name="theme-color" content="#141110">
+  <meta name="color-scheme" content="dark">
+
+  <!-- PWA / iOS "Add to Home Screen" -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Toastie Tracker">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+
+  <link rel="preload" href="fonts/alfa-slab-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+
+  <!-- Icon sprite -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Cast-iron toastie iron: square clamshell head, hinge, long handle -->
+      <symbol id="iron" viewBox="0 0 24 24">
+        <rect x="1" y="4" width="14" height="16" rx="3.2" fill="currentColor"/>
+        <path d="M4 7.5 9 4.6M3.6 12.2 12 7.3M3.6 16.9 14.2 10.8M7.8 19.4 14.4 15.6" stroke="#141110" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+        <rect x="14.5" y="10.7" width="5" height="2.6" fill="currentColor"/>
+        <rect x="18.6" y="9.6" width="4.8" height="4.8" rx="1.8" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" fill="none"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 22s-7-6.6-7-12a7 7 0 0 1 14 0c0 5.4-7 12-7 12Z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="10" r="2.6" fill="currentColor"/></symbol>
+      <symbol id="i-yours" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+      <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 10.5v6.5" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="7.2" r="1.5" fill="currentColor"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="square"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="Phil's Toastie Tracker, home">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+            <path d="M14 46 32 13l18 33Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M21 40h22M24 34h16" stroke="currentColor" stroke-width="2"/>
+            <path d="M26 46v5a2 2 0 0 0 4 0v-5M35 46v3a2 2 0 0 0 4 0v-3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-kicker">Phil's</span>
+          <span class="brand-title">Toastie Tracker</span>
+        </span>
+      </a>
+    </div>
+    <!-- Melted cheese drip along the header edge -->
+    <svg class="drip" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="drip-tile" width="260" height="36" patternUnits="userSpaceOnUse">
+          <path class="drip-shadow" transform="translate(0 2)" d="M0 0H260V9H244.5q-3 0 -3 3v4.5a5.5 5.5 0 0 1 -11 0v-4.5q0 -3 -3 -3H211q-3 0 -3 3v1a3 3 0 0 1 -6 0v-1q0 -3 -3 -3H176q-3 0 -3 3v9a5 5 0 0 1 -10 0v-9q0 -3 -3 -3H137q-3 0 -3 3v4a4 4 0 0 1 -8 0v-4q0 -3 -3 -3H97q-3 0 -3 3v13a6 6 0 0 1 -12 0v-13q0 -3 -3 -3H58.5q-3 0 -3 3v1.5a3.5 3.5 0 0 1 -7 0v-1.5q0 -3 -3 -3H26q-3 0 -3 3v6a5 5 0 0 1 -10 0v-6q0 -3 -3 -3H0Z"/>
+          <path class="drip-cheese" d="M0 0H260V9H244.5q-3 0 -3 3v4.5a5.5 5.5 0 0 1 -11 0v-4.5q0 -3 -3 -3H211q-3 0 -3 3v1a3 3 0 0 1 -6 0v-1q0 -3 -3 -3H176q-3 0 -3 3v9a5 5 0 0 1 -10 0v-9q0 -3 -3 -3H137q-3 0 -3 3v4a4 4 0 0 1 -8 0v-4q0 -3 -3 -3H97q-3 0 -3 3v13a6 6 0 0 1 -12 0v-13q0 -3 -3 -3H58.5q-3 0 -3 3v1.5a3.5 3.5 0 0 1 -7 0v-1.5q0 -3 -3 -3H26q-3 0 -3 3v6a5 5 0 0 1 -10 0v-6q0 -3 -3 -3H0Z"/>
+          <path class="drip-shine" d="M8 3.5h40M70 3.5h22M150 3.5h50" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="36" fill="url(#drip-tile)"/>
+    </svg>
+  </header>
+
+  <main id="view" class="view" tabindex="-1">
+    <noscript>
+      <p class="noscript">This tracker needs JavaScript switched on to show the reviews.</p>
+    </noscript>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <a href="#/" data-tab="about"><svg aria-hidden="true"><use href="#i-about"/></svg><span>About</span></a>
+    <a href="#/rankings" data-tab="home"><svg aria-hidden="true"><use href="#i-list"/></svg><span>Rankings</span></a>
+    <a href="#/map" data-tab="map"><svg aria-hidden="true"><use href="#i-map"/></svg><span>Map</span></a>
+    <a href="#/yours" data-tab="yours"><svg aria-hidden="true"><use href="#i-yours"/></svg><span>Yours</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
